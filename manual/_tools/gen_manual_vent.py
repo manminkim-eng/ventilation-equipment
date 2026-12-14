@@ -19,6 +19,7 @@ assert LB['bt'] == 'lobby' and LB['kdsAuto'] and LB['Q_law'] == 300 and LB['Q_kd
 
 VER = 'Ver-6.1'
 REL = 'v6.1.17'
+TOOL = 'v6.1.18'   # 대상 프로그램 판(2026-12-14) — 위 값은 본문 · 변경 내역의 화면 대응 판
 DATE = '2026-11-24'
 LAWDATE = '2026-11-12'   # LawMCP 원문 대조일(v6.1.9 대상 요건 병기는 2026-11-24 기계 1차 교차검증 — 웹 커밋 16a8fa8 · v6.1.10 판단 항목 J1~J4 는 웹 커밋 01c8b74 · README 그대로)
 PDF = '기계환기_사용자매뉴얼_Ver-6.1.pdf'
@@ -50,6 +51,7 @@ EXTRA_CSS = """<style>
 #fig-s16_a4page{max-width:560px}
 #fig-s13_modal,#fig-s14_modal_law{max-width:600px}
 .k1 td:first-child,.k1 th:first-child{white-space:nowrap}
+@media print,screen and (min-width:768px){.k1m td:first-child,.k1m th:first-child{white-space:nowrap}.k2 td:first-child{min-width:170px}}
 .mz td,.mz th{white-space:nowrap}
 @media print{.mz td,.mz th{font-size:11px;padding-left:6px;padding-right:6px}}
 @media (max-width:1240px){.eq{white-space:pre-wrap;word-break:keep-all}}
@@ -68,6 +70,7 @@ EXTRA_CSS = """<style>
 }
 </style>"""
 K = lambda t: '<div class="k1">' + t + '</div>'
+KM = lambda t: '<div class="k1m">' + t + '</div>'   # 첫 칸 한 줄(화면 768px 이상 · 인쇄)
 BR = lambda t: '<div class="brk">' + t + '</div>'
 
 def res_rows(e):
@@ -95,7 +98,7 @@ S = []
 S.append(f"""{EXTRA_CSS}<section class="ch" id="ch0"><h2><span class="n">00</span>이 매뉴얼에 대하여</h2>
 <p class="lead">{APP}은 공간의 용도 · 바닥면적 · 층고 · 재실 인원을 넣으면 <b>체적 기준(V × N)</b>과 <b>법정 필요환기량</b>({RULE} 별표 1의6 · 기계설비 기술기준 별표 3) 가운데 큰 값을 기준 환기량으로 하고, 여유율 · 외기 비율을 반영한 설계 환기량과 A4 환기량 산정서를 만듭니다.</p>
 {K(T([
- ['대상 프로그램', f'{APP} <b>MANMIN {VER}</b>({REL}) — 탭 막대 「📘 매뉴얼」 버튼으로 이 문서가 열립니다'],
+ ['대상 프로그램', f'{APP} <b>MANMIN {VER}</b>({TOOL}) — 탭 막대 「📘 매뉴얼」 버튼으로 이 문서가 열립니다'],
  ['접속 주소', f'<a href="{APP_URL}" target="_blank" rel="noopener">manminkim-eng.github.io/ventilation-equipment</a>'],
  ['매뉴얼 판', f'<b>{VER}</b> (화면 표기와 같은 판 번호 — Ver-5.0 에서 개정) · {DATE} · 계산서(A4) 그림 2026-12-14 갱신(v6.1.17) · 작성 김만민 건축사(㈜대성건축사사무소)'],
  ['내려받기', f'<a href="{PDF}" download>PDF(A4)</a> · <a href="../index.html">{APP} 열기</a>'],
@@ -365,8 +368,8 @@ S.append(f"""<section class="ch" id="ch7"><h2><span class="n">부록</span></h2>
  ['결과', f"기준 {c0(A['Q_base'])} · 설계 {c0(A['Q_design'])} ㎥/h", f"기준 {n(Bx['Q_base'])} · 설계 {c0(Bx['Q_design'])} ㎥/h"],
 ], ['항목', '예제 A', '예제 B']))}
 <h3 id="a2">A2. 용도별 기준표 (앱 내장값)</h3>
-{BR(T([[b['nm'], (n(b['rate']) if b.get('rate') else '직접'), b['basis'], pq_txt(b), (b.get('pqBasis') or '—')] for b in BT],
- ['용도', 'N 회/h', '환기횟수 근거', '법정 필요환기량', '근거']))}
+{BR(KM(T([[b['nm'], (n(b['rate']) if b.get('rate') else '직접'), b['basis'], pq_txt(b), (b.get('pqBasis') or '—')] for b in BT],
+ ['용도', 'N 회/h', '환기횟수 근거', '법정 필요환기량', '근거'])))}
 <h3 id="a3">A3. 버전 변경 내역</h3>
 {K(T([
  ['Ver-6.1 · v6.1.16 ~ v6.1.17 (2026-12-14)', '계산서(A4) 그림 3장을 현재 인쇄 모양(흑백 · 기호 없음)으로 다시 캡처 · 설명 맞춤. v6.1.17 「최종 설계 환기량」 줄을 연한 회색 바탕 · 검은 글자로 — 계산 변경 없음'],
