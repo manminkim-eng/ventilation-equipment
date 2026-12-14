@@ -8,7 +8,7 @@ const VW=1440,VH=900,DSF=1.25,PORT=8898;
    다중 구역 = 사무실 500 ㎡/3.0 m/100명 · 회의실 60 ㎡/3.0 m/20명 · 화장실 30 ㎡/3.0 m · 주차장 2,500 ㎡/3.3 m · 여유율 10 %
    v6.1.10: 예제 A + 「다중이용시설 규모 요건 충족」 끔(값 불변 · 표기만) · 로비 200 ㎡ × 3.0 m(인원 비움 → KDS 4.4(2) 기본 적용) */
 const FREEZE=`(()=>{const T=new Date(2026,10,12,10,0,0).getTime();const D=Date;class F extends D{constructor(...a){if(a.length)super(...a);else super(T);}static now(){return T;}}window.Date=F;window.alert=()=>{};window.confirm=()=>true;try{localStorage.clear();localStorage.setItem('pwa-dismissed-ventilation','1');localStorage.setItem('pwa-welcome-ventilation','1')}catch(e){}})()`;
-const HIDE='#pwa-banner,#pwa-install-banner,.pwa-banner,#ios-modal,#toast,.toast{display:none!important}';
+const HIDE='.mm-hdr{position:static!important}#pwa-banner,#pwa-install-banner,.pwa-banner,#ios-modal,#toast,.toast{display:none!important}';
 const HELP=`window.__vis=e=>e&&e.getClientRects().length>0;
 window.__card=t=>{const h=[...document.querySelectorAll('.card-tit')].find(e=>__vis(e)&&e.textContent.trim().startsWith(t));return h?h.closest('.card'):null;};
 window.__find=sel=>{if(sel.startsWith('card:'))return __card(sel.slice(5));
