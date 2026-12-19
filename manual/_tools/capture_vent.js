@@ -40,7 +40,7 @@ window.__mex=()=>({rows:[...document.querySelectorAll('#multiTbody tr')].map(tr=
   totalQ:document.getElementById('multiTotalQ').textContent,totalD:document.getElementById('multiTotalD').textContent,margin:+document.getElementById('multiMargin').value});
 window.__tables=()=>({btypes:BTYPE_DATA});`;
 const SHOTS=[
- {id:'s01_overview',pre:"__A()",clip:'viewport',m:[['.tab-bar-inner','작업 탭'],['.sum-bar','요약 스트립'],['#tab-calc .step-bar','진행 단계'],['card:STEP 1','STEP 1 공사 정보'],['card:STEP 2','STEP 2 용도 선택'],['card:STEP 3','STEP 3 면적 · 체적 · 재실인원'],['card:STEP 4','STEP 4 산정 결과'],['.fab-wrap','초기화 · 이용방법']]},
+ {id:'s01_overview',pre:"__A()",clip:'viewport',m:[['.tab-bar-inner','작업 탭'],['.sum-bar','요약 스트립'],['#tab-calc .step-bar','진행 단계'],['card:STEP 1','STEP 1 공사 정보'],['card:STEP 2','STEP 2 용도 선택'],['card:STEP 3','STEP 3 면적 · 체적 · 재실인원'],['card:STEP 4','STEP 4 산정 결과'],['.fab-wrap > .fab-btn','초기화 · 이용방법']]},
  {id:'s02_tabs',clip:'.hdr-shell',m:[['.tab-bar .tb[data-tab="calc"]','환기량 산정'],['.tab-bar .tb[data-tab="multi"]','다중 구역 산정'],['.tab-bar .tb[data-tab="guide"]','설계 기준표'],['.tab-bar .tb[data-tab="a4"]','A4 미리보기'],['.tb-manual','매뉴얼'],['.hdr-right','근거 기준']]},
  {id:'s03_project',clip:'card:STEP 1',m:[['#projName','공사명'],['#projUser','작성자'],['#projDate','작성일']]},
  {id:'s04_btype',clip:'card:STEP 2',m:[['#btypeGrid','용도 18종(직접입력 포함)'],['#bt_office','선택한 용도'],['#selRate','기준 환기횟수'],['#selBasis','산출 기준']]},
